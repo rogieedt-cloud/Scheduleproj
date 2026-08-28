@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projector Borrowing &amp; Scheduling System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__mark">P5</div>
+    <div class="topbar__text">
+      <h1>Projector Borrowing System</h1>
+      <p>5 projectors available &middot; book a slot below</p>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ============ BOOKING FORM ============ -->
+    <section class="card" aria-labelledby="book-heading">
+      <h2 id="book-heading">Book a Projector</h2>
+
+      <form id="reservation-form" novalidate>
+        <div class="field">
+          <label for="student-name">Student name</label>
+          <input type="text" id="student-name" name="student-name" placeholder="e.g. Juan Dela Cruz" autocomplete="off" required>
+        </div>
+
+        <div class="field">
+          <label for="res-date">Date</label>
+          <input type="date" id="res-date" name="res-date" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="start-time">Start time</label>
+            <input type="time" id="start-time" name="start-time" required>
+          </div>
+          <div class="field">
+            <label for="end-time">End time</label>
+            <input type="time" id="end-time" name="end-time" required>
+          </div>
+        </div>
+
+        <!-- Live availability readout -->
+        <div id="live-status" class="live-status live-status--idle" aria-live="polite">
+          Fill in the date and time to check availability.
+        </div>
+
+        <button type="submit" class="btn btn--primary">Reserve Projector</button>
+      </form>
+    </section>
+
+    <!-- ============ SCHEDULE BAR ============ -->
+    <section class="card card--wide" aria-labelledby="schedule-heading">
+      <div class="card__header">
+        <h2 id="schedule-heading">Projector Schedule</h2>
+        <div class="legend">
+          <span class="legend__item"><i class="dot dot--free"></i>Free</span>
+          <span class="legend__item"><i class="dot dot--reserved"></i>Reserved</span>
+          <span class="legend__item"><i class="dot dot--full"></i>Full (5/5)</span>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table id="schedule-table" class="schedule-table">
+          <thead>
+            <tr id="schedule-head-row">
+              <th scope="col">Date</th>
+              <!-- hour columns injected by JS -->
+            </tr>
+          </thead>
+          <tbody id="schedule-body">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+      <p id="schedule-empty" class="empty-note" hidden>No reservations yet — book the first slot above.</p>
+    </section>
+
+    <!-- ============ RESERVATIONS LIST ============ -->
+    <section class="card card--wide" aria-labelledby="list-heading">
+      <div class="card__header">
+        <h2 id="list-heading">All Reservations</h2>
+      </div>
+      <div class="table-scroll">
+        <table id="reservations-table" class="reservations-table">
+          <thead>
+            <tr>
+              <th scope="col">Student</th>
+              <th scope="col">Date</th>
+              <th scope="col">Time</th>
+              <th scope="col">Projector #</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody id="reservations-body">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+      <p id="reservations-empty" class="empty-note" hidden>No reservations recorded yet.</p>
+    </section>
+
+  </main>
+
+  <footer class="foot-note">
+    Reservations are saved in this browser's <code>localStorage</code>, so they stay after a refresh on this device.
+  </footer>
+
+  <!-- ============ MODAL ============ -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div id="modal-icon" class="modal__icon">!</div>
+      <h3 id="modal-title">Title</h3>
+      <p id="modal-message">Message</p>
+      <button id="modal-close" class="btn btn--primary">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
